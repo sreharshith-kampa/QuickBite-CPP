@@ -1,0 +1,5 @@
+build/
+orders.txt
+*.tmp
+*.exe
+*.o
