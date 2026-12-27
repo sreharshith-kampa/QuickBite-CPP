@@ -39,6 +39,7 @@ The program writes `orders.txt` relative to the current working directory. Run i
 - `src/quickbite.cpp` implements ordering, status transitions and file storage.
 - `src/main.cpp` provides the console interface.
 - `tests/test.cpp` checks totals, validation, status transitions and storage round trips.
+- [Interview practice guide](docs/INTERVIEW_GUIDE.md) includes a demo, code walkthrough and resume guidance.
 
 ## Background
 
