@@ -1,46 +1,48 @@
-# QuickBite
+# QuickBite-CPP-Food-Delivery-System
+A console-based Food Delivery System built in C++17 implementing Object-Oriented Programming principles including Abstraction, Inheritance, Polymorphism, Encapsulation, Singleton Design Pattern, Smart Pointers, and Modular Architecture.
+# QuickBite - Food Delivery System
 
-A C++17 console food delivery simulator. Register or select a local profile, browse sample restaurants, build a cart, choose a simulated payment method, and manage delivery status. Profiles and orders are saved locally between runs.
+A console-based Food Delivery System built in C++17 demonstrating Object-Oriented Programming principles and software design patterns.
 
-## Build on Windows
+## Features
 
-Install a C++17-capable g++ compiler and make sure `g++ --version` works in PowerShell. From this project folder run
+- Customer Registration & Login
+- Restaurant Management
+- Menu Browsing
+- Order Placement
+- Order Tracking
+- Payment Processing
+  - UPI
+  - Card
+  - Cash on Delivery
+- Customer Profile Management
 
-```powershell
-./build.ps1 -Test
-./build/quickbite.exe
-```
+## OOP Concepts Used
 
-If PowerShell blocks script execution, compile directly with
+- Abstraction
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Singleton Design Pattern
+- Smart Pointers
 
-```powershell
-New-Item -ItemType Directory -Force build
-g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/quickbite.cpp src/main.cpp -o build/quickbite.exe
-./build/quickbite.exe
-```
+## Technologies
 
-## Build on Linux or macOS
+- C++17
+- STL
+- Object-Oriented Design
 
-```sh
-make
-make test
-./build/quickbite
-```
+## Project Structure
 
-## Using the application
+FoodDeliverySystem/
+├── include/
+├── src/
+├── main.cpp
+├── README.md
 
-Choose **Register local profile** or **Select local profile** first. Choose **Place order**, select a restaurant, enter item IDs and quantities, then enter 0 to finish the cart. Choose cash on delivery, UPI or card. **View orders** displays totals, payment methods and statuses. **Cancel order** works while an order is placed. **Advance delivery status** moves it through Preparing, Out for delivery and Delivered.
+## Future Improvements
 
-The program writes `orders.txt` and `profiles.txt` relative to the current working directory. Run it from the project root to use the same data each time. Profiles are name selections without authentication. Payments are simulated and no card or UPI details are collected. This is a local, single-user demonstration with no real payments or delivery integrations.
-
-## Structure
-
-- `include/quickbite.hpp` defines the domain types and service interface.
-- `src/quickbite.cpp` implements ordering, status transitions and file storage.
-- `src/main.cpp` provides the console interface.
-- `tests/test.cpp` checks totals, validation, status transitions and storage round trips.
-- [Interview practice guide](docs/INTERVIEW_GUIDE.md) includes a demo, code walkthrough and resume guidance.
-
-## Background
-
-This independent implementation was inspired by [Gowtham's QuickBite project](https://github.com/gowthamlaptop17-cloud/QuickBite-CPP-Food-Delivery-System). The source in this repository was written separately.
+- Database Integration (SQLite/PostgreSQL)
+- GUI Interface
+- Delivery Partner Module
+- Admin Dashboard

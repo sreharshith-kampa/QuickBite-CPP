@@ -1,6 +1,6 @@
 build/
-orders.txt
-profiles.txt
-*.tmp
 *.exe
 *.o
+*.db
+*.db-journal
+food_delivery

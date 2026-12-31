@@ -1,20 +1,22 @@
-CXX ?= g++
-CXXFLAGS ?= -std=c++17 -Wall -Wextra -Wpedantic -Iinclude
+CXX      = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic
+LDFLAGS  = -lsqlite3
 
-.PHONY: all test clean
-all: build/quickbite
+SRC = src/main.cpp \
+      src/Customer.cpp \
+      src/Order.cpp \
+      src/Database.cpp \
+      src/FoodDeliveryApp.cpp
 
-build:
-	mkdir -p build
+TARGET = food_delivery
 
-build/quickbite: src/quickbite.cpp src/main.cpp include/quickbite.hpp | build
-	$(CXX) $(CXXFLAGS) src/quickbite.cpp src/main.cpp -o $@
+all: $(TARGET)
 
-build/quickbite_test: src/quickbite.cpp tests/test.cpp include/quickbite.hpp | build
-	$(CXX) $(CXXFLAGS) src/quickbite.cpp tests/test.cpp -o $@
-
-test: build/quickbite_test
-	./build/quickbite_test
+$(TARGET):
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET) $(LDFLAGS)
 
 clean:
-	rm -rf build
+	rm -f $(TARGET) quickbite.db
+
+run: all
+	./$(TARGET)
