@@ -15,7 +15,16 @@ int main() {
     try { service.placeOrder("Sam", 1, {{101, 0}}); }
     catch (const std::invalid_argument&) { rejected = true; }
     assert(rejected);
-    int id = service.placeOrder("Sam \"S\"", 1, {{101, 2}, {102, 1}});
+    ProfileStore profiles;
+    assert(!profiles.add("  "));
+    assert(profiles.add("Sam \"S\"") && !profiles.add("Sam \"S\""));
+    const std::string profileFile = "quickbite-test-profiles.tmp";
+    profiles.save(profileFile);
+    ProfileStore restored;
+    restored.load(profileFile);
+    assert(restored.contains("Sam \"S\""));
+    std::remove(profileFile.c_str());
+    int id = service.placeOrder("Sam \"S\"", 1, {{101, 2}, {102, 1}}, PaymentMethod::Upi);
     assert(id == 1 && service.orders()[0].total() == 22500);
     assert(money(22500) == "Rs 225.00");
     assert(service.advanceOrder(id));
@@ -32,6 +41,7 @@ int main() {
     assert(loaded.orders().size() == 2);
     assert(loaded.orders()[0].customer == "Sam \"S\"" && loaded.orders()[0].total() == 22500);
     assert(loaded.orders()[0].status == Status::Delivered && loaded.orders()[1].status == Status::Cancelled);
+    assert(loaded.orders()[0].payment == PaymentMethod::Upi);
     std::remove(file.c_str());
     std::cout << "All QuickBite tests passed.\n";
 }

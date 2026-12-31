@@ -4,12 +4,13 @@
 
 From the project root in PowerShell, run `./build.ps1 -Test`, followed by `./build/quickbite.exe`.
 
-1. Choose 1, then restaurant 1.
-2. Enter item 101 with quantity 2 and item 102 with quantity 1.
-3. Enter 0, then a sample customer name.
-4. Choose 2 to see the Rs 225.00 total.
-5. Choose 4 and order 1 to move it to Preparing.
-6. Exit and restart. Choose 2 to confirm the saved status.
+1. Choose 5 and register a sample local profile.
+2. Choose 1, then restaurant 1.
+3. Enter item 101 with quantity 2 and item 102 with quantity 1.
+4. Enter 0, then choose a simulated payment method.
+5. Choose 2 to see the Rs 225.00 total.
+6. Choose 4 and the displayed order ID to move it to Preparing.
+7. Exit and restart. Choose 2 to confirm the saved status.
 
 Use the displayed order ID if you already have saved orders.
 

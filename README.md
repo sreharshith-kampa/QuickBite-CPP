@@ -1,6 +1,6 @@
 # QuickBite
 
-A C++17 console food ordering simulator. Browse two sample restaurants, build a cart, place orders, and manage their delivery status. Orders are saved locally between runs.
+A C++17 console food delivery simulator. Register or select a local profile, browse sample restaurants, build a cart, choose a simulated payment method, and manage delivery status. Profiles and orders are saved locally between runs.
 
 ## Build on Windows
 
@@ -29,9 +29,9 @@ make test
 
 ## Using the application
 
-Choose **Place order**, select a restaurant, enter item IDs and quantities, then enter 0 to finish the cart. Enter a customer name to save the order. **View orders** displays totals and statuses. **Cancel order** works while an order is placed. **Advance delivery status** moves it through Preparing, Out for delivery and Delivered.
+Choose **Register local profile** or **Select local profile** first. Choose **Place order**, select a restaurant, enter item IDs and quantities, then enter 0 to finish the cart. Choose cash on delivery, UPI or card. **View orders** displays totals, payment methods and statuses. **Cancel order** works while an order is placed. **Advance delivery status** moves it through Preparing, Out for delivery and Delivered.
 
-The program writes `orders.txt` relative to the current working directory. Run it from the project root to use the same data each time. This is a local, single-user demonstration with no real payments or delivery integrations.
+The program writes `orders.txt` and `profiles.txt` relative to the current working directory. Run it from the project root to use the same data each time. Profiles are name selections without authentication. Payments are simulated and no card or UPI details are collected. This is a local, single-user demonstration with no real payments or delivery integrations.
 
 ## Structure
 

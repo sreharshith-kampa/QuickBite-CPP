@@ -1,5 +1,6 @@
 build/
 orders.txt
+profiles.txt
 *.tmp
 *.exe
 *.o

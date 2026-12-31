@@ -6,6 +6,45 @@
 #include <stdexcept>
 
 namespace quickbite {
+std::string paymentName(PaymentMethod method) {
+    switch (method) {
+        case PaymentMethod::CashOnDelivery: return "Cash on delivery";
+        case PaymentMethod::Upi: return "UPI (simulated)";
+        case PaymentMethod::Card: return "Card (simulated)";
+    }
+    return "Unknown";
+}
+bool ProfileStore::contains(const std::string& name) const {
+    return std::find(names_.begin(), names_.end(), name) != names_.end();
+}
+bool ProfileStore::add(const std::string& name) {
+    if (name.find_first_not_of(" \t\r\n") == std::string::npos ||
+        name.find_first_of("\r\n") != std::string::npos || contains(name)) return false;
+    names_.push_back(name);
+    return true;
+}
+void ProfileStore::save(const std::string& path) const {
+    std::ofstream out(path, std::ios::trunc);
+    if (!out) throw std::runtime_error("Cannot write profiles.");
+    for (const auto& name : names_) out << std::quoted(name) << '\n';
+    out.close();
+    if (!out) throw std::runtime_error("Could not finish writing profiles.");
+}
+void ProfileStore::load(const std::string& path) {
+    std::ifstream in(path);
+    if (!in) return;
+    ProfileStore loaded;
+    std::string line;
+    while (std::getline(in, line)) {
+        std::istringstream row(line);
+        std::string name;
+        if (!(row >> std::quoted(name)) || !loaded.add(name)) throw std::runtime_error("Invalid profile file.");
+        row >> std::ws;
+        if (!row.eof()) throw std::runtime_error("Invalid profile file.");
+    }
+    if (in.bad()) throw std::runtime_error("Could not read profiles.");
+    names_ = std::move(loaded.names_);
+}
 long long Order::total() const {
     long long sum = 0;
     for (const auto& line : lines) sum += 1LL * line.unitCents * line.quantity;
@@ -32,7 +71,9 @@ std::vector<Restaurant> sampleRestaurants() {
         {2, "Basil Kitchen", {{201, "Margherita pizza", 24000}, {202, "Pasta bowl", 18500}, {203, "Lemon soda", 4500}}}
     };
 }
-int DeliveryService::placeOrder(const std::string& customer, int restaurantId, const std::map<int, int>& quantities) {
+int DeliveryService::placeOrder(const std::string& customer, int restaurantId, const std::map<int, int>& quantities, PaymentMethod payment) {
+    if (payment < PaymentMethod::CashOnDelivery || payment > PaymentMethod::Card)
+        throw std::invalid_argument("Invalid payment method.");
     if (customer.find_first_not_of(" \t\r\n") == std::string::npos || customer.find_first_of("\r\n") != std::string::npos || quantities.empty())
         throw std::invalid_argument("Customer and cart are required.");
     auto restaurant = std::find_if(restaurants_.begin(), restaurants_.end(), [restaurantId](const auto& r) { return r.id == restaurantId; });
@@ -40,6 +81,7 @@ int DeliveryService::placeOrder(const std::string& customer, int restaurantId, c
     Order order;
     order.id = orders_.empty() ? 1 : orders_.back().id + 1;
     order.customer = customer;
+    order.payment = payment;
     order.restaurant = restaurant->name;
     for (const auto& entry : quantities) {
         auto item = std::find_if(restaurant->menu.begin(), restaurant->menu.end(), [&](const auto& m) { return m.id == entry.first; });
@@ -80,6 +122,7 @@ void DeliveryService::save(const std::string& path) const {
             << std::quoted(order.customer) << ' ' << std::quoted(order.restaurant) << ' ' << order.lines.size();
         for (const auto& line : order.lines)
             out << ' ' << line.itemId << ' ' << std::quoted(line.name) << ' ' << line.unitCents << ' ' << line.quantity;
+        out << ' ' << static_cast<int>(order.payment);
         out << '\n';
     }
     out.close();
@@ -110,7 +153,13 @@ void DeliveryService::load(const std::string& path) {
             order.lines.push_back(item);
         }
         row >> std::ws;
-        if (!row.eof()) throw std::runtime_error("Unexpected order data.");
+        if (!row.eof()) {
+            int payment;
+            if (!(row >> payment) || payment < 0 || payment > 2) throw std::runtime_error("Invalid payment method.");
+            order.payment = static_cast<PaymentMethod>(payment);
+            row >> std::ws;
+            if (!row.eof()) throw std::runtime_error("Unexpected order data.");
+        }
         loaded.push_back(order);
     }
     if (in.bad()) throw std::runtime_error("Could not read orders.");
